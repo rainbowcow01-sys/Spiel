@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Akte 04: Das verschlossene Arbeitszimmer</title>
+
+    <!-- PWA / Echte App-Einstellungen -->
+    <meta name="application-name" content="Akte 04">
+    <meta name="apple-mobile-web-app-title" content="Akte 04">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Eigenes App-Icon (Lupe & Schlüssel) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ccircle cx='220' cy='220' r='110' fill='none' stroke='%23f59e0b' stroke-width='32'/%3E%3Cline x1='300' y1='300' x2='410' y2='410' stroke='%23f59e0b' stroke-width='36' stroke-linecap='round'/%3E%3Ccircle cx='220' cy='220' r='36' fill='%23f59e0b'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ccircle cx='220' cy='220' r='110' fill='none' stroke='%23f59e0b' stroke-width='32'/%3E%3Cline x1='300' y1='300' x2='410' y2='410' stroke='%23f59e0b' stroke-width='36' stroke-linecap='round'/%3E%3Ccircle cx='220' cy='220' r='36' fill='%23f59e0b'/%3E%3C/svg%3E">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+        body {
+            background: #090d16;
+            color: #f8fafc;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+        .ui-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+        /* Startbildschirm */
+        #start-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: radial-gradient(circle at 50% 35%, #1e293b 0%, #090d16 75%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            transition: opacity 0.6s ease;
+        }
+        .badge {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            background: rgba(251, 191, 36, 0.08);
+        }
+        h1 {
+            font-size: clamp(28px, 6vw, 44px);
+            color: #fef3c7;
+            text-shadow: 0 4px 24px rgba(245, 158, 11, 0.35);
+            margin-bottom: 12px;
+            line-height: 1.15;
+        }
+        .subtitle {
+            max-width: 440px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 28px;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #090d16;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            padding: 15px 34px;
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .btn-gold:active { transform: scale(0.96); }
+        .btn-ghost {
+            margin-top: 14px;
+            background: rgba(255,255,255,0.07);
+            color: #cbd5e1;
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Spielbereich */
+        #game-wrapper {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #05070c;
+        }
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            touch-action: none;
+        }
+
+        /* Obere HUD-Leiste */
+        #top-hud {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: linear-gradient(180deg, rgba(9,13,22,0.88) 0%, rgba(9,13,22,0) 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+        .hud-pill {
+            pointer-events: auto;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            backdrop-filter: blur(6px);
+            padding: 7px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #fef3c7;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hud-btn {
+            pointer-events: auto;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: #e2e8f0;
+            padding: 7px 11px;
+            border-radius: 12px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .hud-btn.active {
+            border-color: #fbbf24;
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.15);
+        }
+
+        /* Detektiv-Notiz / Dialogbox */
+        #dialogue-box {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            max-width: 680px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.94);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-radius: 14px;
+            padding: 12px 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.65);
+            z-index: 12;
+            transition: opacity 0.25s ease;
+        }
+        #dialogue-speaker {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #fbbf24;
+            margin-bottom: 3px;
+            font-weight: 700;
+        }
+        #dialogue-text {
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: #f1f5f9;
+        }
+
+        /* Untere Inventar- & Schlüssel-Werkbank */
+        #bottom-bar {
+            background: #0f172a;
+            border-top: 1px solid rgba(251, 191, 36, 0.25);
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            z-index: 20;
+        }
+        #inventory-slots {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            flex: 1;
+        }
+        .inv-slot {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1.5px solid rgba(148, 163, 184, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .inv-slot.selected {
+            border-color: #fbbf24;
+            background: rgba(251, 191, 36, 0.18);
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+            transform: translateY(-2px);
+        }
+        .inv-slot span.icon { font-size: 22px; line-height: 1; }
+        .inv-slot span.label { font-size: 9px; color: #cbd5e1; margin-top: 3px; max-width: 48px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        /* Schlüssel-Fortschritt / Schmiede-Button */
+        #key-forge {
+            background: rgba(30, 41, 59, 0.95);
+            border: 1.5px solid rgba(251, 191, 36, 0.35);
+            border-radius: 12px;
+            padding: 6px 11px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 96px;
+            cursor: pointer;
+        }
+        #key-forge.ready {
+            background: linear-gradient(135deg, #f59e0b, #b45309);
+            color: #090d16;
+            border-color: #fef3c7;
+            animation: pulseGlow 1.5s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 8px rgba(245, 158, 11, 0.4); }
+            50% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.9); }
+        }
+
+        /* Modals (Tresor, Installieren, Sieg) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 7, 12, 0.82);
+            backdrop-filter: blur(5px);
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-card {
+            background: #1e293b;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            border-radius: 18px;
+            padding: 22px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+        .code-display {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 18px 0;
+        }
+        .digit-box {
+            width: 58px;
+            background: #0f172a;
+            border: 1.5px solid #fbbf24;
+            border-radius: 12px;
+            padding: 8px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .digit-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fbbf24;
+            width: 38px;
+            height: 28px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .digit-val { font-size: 26px; font-weight: 800; color: #fef3c7; }
+    </style>
+</head>
+<body>
+
+    <!-- STARTBILDSCHIRM -->
+    <div id="start-screen">
+        <div class="badge ui-sans">Detektiv-Wimmelbild &bull; Fall #04</div>
+        <h1>Das verschlossene<br>Arbeitszimmer</h1>
+        <p class="subtitle ui-sans">
+            Professor von Berg ist spurlos verschwunden – und die schwere Eichentür fiel hinter dir ins Schloss.
+            Durchsuche das Zimmer, löse die Hinweise und setze die <strong>3 Teile des goldenen Hauptschlüssels</strong> zusammen!
+        </p>
+        <button class="btn-gold ui-sans" onclick="startGame()">🔍 Ermittlung starten</button>
+        <button class="btn-ghost ui-sans" onclick="openModal('install-modal')">📲 Als App auf Handy speichern</button>
+    </div>
+
+    <!-- SPIELFELD -->
+    <div id="game-wrapper">
+        <div id="top-hud" class="ui-sans">
+            <div class="hud-pill">
+                <span>🗝️ Schlüsselteile:</span>
+                <strong id="key-parts-count" style="color:#fbbf24;">0 / 3</strong>
+            </div>
+            <div style="display:flex; gap:6px;">
+                <button class="hud-btn" id="hint-btn" onclick="triggerHint()">💡 Hinweis</button>
+                <button class="hud-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
+            </div>
+        </div>
+
+        <canvas id="scene"></canvas>
+
+        <div id="dialogue-box">
+            <div id="dialogue-speaker" class="ui-sans">Inspektor</div>
+            <div id="dialogue-text" class="ui-sans">Tippe auf Gegenstände im Raum, um sie zu untersuchen.</div>
+        </div>
+    </div>
+
+    <!-- UNTERE INVENTAR- & SCHLÜSSEL-LEISTE -->
+    <div id="bottom-bar" class="ui-sans">
+        <div id="inventory-slots"></div>
+        <div id="key-forge" onclick="forgeKey()">
+            <span style="font-size:20px;" id="forge-icon">🧩</span>
+            <span style="font-size:10px; font-weight:700; margin-top:2px;" id="forge-label">Teile: 0/3</span>
+        </div>
+    </div>
+
+    <!-- MODAL: WANDTRESOR -->
+    <div id="safe-modal" class="modal-backdrop ui-sans">
+        <div class="modal-card">
+            <h3 style="color:#fef3c7; font-size:18px; margin-bottom:6px;">🔒 Versteckter Wandtresor</h3>
+            <p style="color:#cbd5e1; font-size:13px;">Gib die 3-stellige Kombination ein:</p>
+            <div class="code-display">
+                <div class="digit-box">
+                    <button class="digit-btn" onclick="changeDigit(0, 1)">▲</button>
+                    <div class="digit-val" id="d0">0</div>
+                    <button class="digit-btn" onclick="changeDigit(0, -1)">▼</button>
+                </div>
+                <div class="digit-box">
+                    <button class="digit-btn" onclick="changeDigit(1, 1)">▲</button>
+                    <div class="digit-val" id="d1">0</div>
+                    <button class="digit-btn" onclick="changeDigit(1, -1)">▼</button>
+                </div>
+                <div class="digit-box">
+                    <button class="digit-btn" onclick="changeDigit(2, 1)">▲</button>
+                    <div class="digit-val" id="d2">0</div>
+                    <button class="digit-btn" onclick="changeDigit(2, -1)">▼</button>
+                </div>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button class="btn-ghost" style="margin:0;" onclick="closeModal('safe-modal')">Abbrechen</button>
+                <button class="btn-gold" style="padding:10px 22px; font-size:14px;" onclick="checkSafeCode()">Öffnen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: INSTALLIEREN -->
+    <div id="install-modal" class="modal-backdrop ui-sans">
+        <div class="modal-card" style="text-align:left;">
+            <h3 style="color:#fef3c7; font-size:18px; margin-bottom:10px;">📲 Als Vollbild-App installieren</h3>
+            <p style="color:#cbd5e1; font-size:13px; line-height:1.5; margin-bottom:12px;">
+                <strong>Android (Chrome):</strong> Tippe oben rechts auf die <strong>3 Punkte (⋮)</strong> und wähle <strong>„App installieren“</strong> oder <strong>„Zum Startbildschirm hinzufügen“</strong>.
+            </p>
+            <p style="color:#cbd5e1; font-size:13px; line-height:1.5; margin-bottom:16px;">
+                <strong>iPhone / iPad (Safari):</strong> Tippe unten auf das <strong>Teilen-Symbol (↑)</strong> und wähle <strong>„Zum Home-Bildschirm“</strong>.
+            </p>
+            <button class="btn-gold" style="width:100%; padding:12px;" onclick="closeModal('install-modal')">Verstanden</button>
+        </div>
+    </div>
+
+    <!-- MODAL: FALL GELÖST -->
+    <div id="win-modal" class="modal-backdrop ui-sans">
+        <div class="modal-card">
+            <div style="font-size:46px; margin-bottom:8px;">🗝️✨</div>
+            <div class="badge" style="display:inline-block;">Akte 04 Gelöst</div>
+            <h2 style="color:#fef3c7; font-size:24px; margin-bottom:10px;">Entkommen!</h2>
+            <p style="color:#cbd5e1; font-size:14px; line-height:1.55; margin-bottom:18px;">
+                Mit einem satten Klicken dreht sich der <strong>Goldene Hauptschlüssel</strong> im Schloss.
+                Du trittst hinaus in den Regen – mit dem geheimen Tagebuch des Professors in der Tasche!
+            </p>
+            <p id="win-stats" style="color:#fbbf24; font-size:13px; font-weight:700; margin-bottom:20px;"></p>
+            <button class="btn-gold" style="width:100%;" onclick="resetGame()">🔄 Nochmal spielen</button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. DYNAMISCHES PWA MANIFEST ---
+        (function setupPWA() {
+            const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ccircle cx='220' cy='220' r='110' fill='none' stroke='%23f59e0b' stroke-width='32'/%3E%3Cline x1='300' y1='300' x2='410' y2='410' stroke='%23f59e0b' stroke-width='36' stroke-linecap='round'/%3E%3C/svg%3E";
+            const manifest = {
+                name: "Akte 04 - Detektiv Wimmelbild",
+                short_name: "Akte 04",
+                start_url: window.location.href.split('#')[0],
+                display: "standalone",
+                background_color: "#090d16",
+                theme_color: "#0f172a",
+                icons: [
+                    { src: icon, sizes: "192x192", type: "image/svg+xml" },
+                    { src: icon, sizes: "512x512", type: "image/svg+xml" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = URL.createObjectURL(blob);
+            document.head.appendChild(link);
+        })();
+
+        // --- 2. WEB AUDIO SOUND-EFFEKTE ---
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playTone(freq, type = 'sine', duration = 0.18, vol = 0.12) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playFoundSound() {
+            playTone(523.25, 'triangle', 0.14, 0.14);
+            setTimeout(() => playTone(659.25, 'triangle', 0.14, 0.14), 90);
+            setTimeout(() => playTone(783.99, 'triangle', 0.25, 0.15), 180);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // --- 3. SPIELZUSTAND & RÄTSEL-LOGIK ---
+        const game = {
+            started: false,
+            startTime: 0,
+            inventory: [],
+            selectedItem: null,
+            keyParts: 0,
+            keyAssembled: false,
+            paintingMoved: false,
+            safeOpened: false,
+            fireExtinguished: false,
+            drawerPried: false,
+            clockInspected: false,
+            globeOpened: false,
+            hintTarget: null,
+            hintTimer: 0,
+            safeDigits: [0, 0, 0],
+            particles: [],
+            rainDrops: [],
+            clickRipples: []
+        };
+
+        // Hitboxen in normierten Raum-Koordinaten (1200 x 720)
+        const SCENE_W = 1200;
+        const SCENE_H = 720;
+
+        const HOTSPOTS = [
+            { id: 'window',   name: 'Regenfenster',     x: 70,  y: 95,  w: 190, h: 250 },
+            { id: 'painting', name: 'Ölgemälde',        x: 315, y: 115, w: 175, h: 145 },
+            { id: 'clock',    name: 'Alte Standuhr',    x: 530, y: 85,  w: 115, h: 370 },
+            { id: 'books',    name: 'Bücherregal',      x: 685, y: 95,  w: 225, h: 355 },
+            { id: 'door',     name: 'Eichentür',        x: 960, y: 90,  w: 185, h: 420 },
+            { id: 'fireplace',name: 'Kaminfeuer',       x: 300, y: 310, w: 205, h: 200 },
+            { id: 'desk',     name: 'Mahagoni-Schreibtisch', x: 640, y: 465, w: 290, h: 175 },
+            { id: 'globe',    name: 'Antiker Globus',   x: 110, y: 420, w: 130, h: 185 },
+            { id: 'bucket',   name: 'Messing-Wasserkrug', x: 525, y: 470, w: 75, h: 85 }
+        ];
+
+        function say(speaker, text) {
+            document.getElementById('dialogue-speaker').textContent = speaker;
+            document.getElementById('dialogue-text').textContent = text;
+        }
+
+        function addItem(id, icon, label, isKeyPart = false) {
+            if (game.inventory.some(i => i.id === id)) return;
+            game.inventory.push({ id, icon, label, isKeyPart });
+            if (isKeyPart) {
+                game.keyParts++;
+                document.getElementById('key-parts-count').textContent = `${game.keyParts} / 3`;
+            }
+            playFoundSound();
+            renderInventory();
+        }
+
+        function removeItem(id) {
+            game.inventory = game.inventory.filter(i => i.id !== id);
+            if (game.selectedItem === id) game.selectedItem = null;
+            renderInventory();
+        }
+
+        function selectItem(id) {
+            playTone(380, 'sine', 0.08, 0.08);
+            game.selectedItem = (game.selectedItem === id) ? null : id;
+            renderInventory();
+            const item = game.inventory.find(i => i.id === game.selectedItem);
+            if (item) {
+                say('Ausgewählt: ' + item.label, 'Tippe jetzt auf ein Objekt im Raum, um es damit zu benutzen.');
+            }
+        }
+
+        function renderInventory() {
+            const container = document.getElementById('inventory-slots');
+            if (game.inventory.length === 0) {
+                container.innerHTML = `<div style="color:#64748b; font-size:12px; padding:16px 6px;">Inventar leer – untersuche den Raum...</div>`;
+            } else {
+                container.innerHTML = game.inventory.map(item => `
+                    <div class="inv-slot ${game.selectedItem === item.id ? 'selected' : ''}" onclick="selectItem('${item.id}')">
+                        <span class="icon">${item.icon}</span>
+                        <span class="label">${item.label}</span>
+                    </div>
+                `).join('');
+            }
+
+            const forge = document.getElementById('key-forge');
+            const fIcon = document.getElementById('forge-icon');
+            const fLabel = document.getElementById('forge-label');
+
+            if (game.keyAssembled) {
+                forge.classList.remove('ready');
+                fIcon.textContent = '🗝️';
+                fLabel.textContent = 'Bereit!';
+            } else if (game.keyParts >= 3) {
+                forge.classList.add('ready');
+                fIcon.textContent = '✨';
+                fLabel.textContent = 'Zusammensetzen!';
+            } else {
+                forge.classList.remove('ready');
+                fIcon.textContent = '🧩';
+                fLabel.textContent = `Teile: ${game.keyParts}/3`;
+            }
+        }
+
+        function forgeKey() {
+            if (game.keyAssembled) {
+                selectItem('master_key');
+                return;
+            }
+            if (game.keyParts < 3) {
+                playTone(220, 'sawtooth', 0.15, 0.08);
+                say('Werkbank', `Dir fehlen noch ${3 - game.keyParts} Schlüsselteil(e). Durchsuche das Arbeitszimmer weiter!`);
+                return;
+            }
+            // 3 Teile entfernen und fertigen Schlüssel hinzufügen
+            game.inventory = game.inventory.filter(i => !i.isKeyPart);
+            game.keyAssembled = true;
+            addItem('master_key', '🗝️', 'Hauptschlüssel', false);
+            game.selectedItem = 'master_key';
+            renderInventory();
+            say('Meisterstück!', 'Du hast alle 3 Teile zum Goldenen Hauptschlüssel zusammengesetzt! Benutze ihn jetzt an der Eichentür.');
+        }
+
+        function handleSpotClick(spotId) {
+            game.hintTarget = null;
+
+            switch (spotId) {
+                case 'window':
+                    playTone(300, 'sine', 0.1, 0.07);
+                    say('Regenfenster', 'Draußen prasselt der Regen gegen die Scheiben. Auf dem Fensterbrett ist eine Notiz eingeritzt: „Die Zeit kennt den Code.“');
+                    break;
+
+                case 'clock':
+                    playTone(440, 'triangle', 0.18, 0.09);
+                    game.clockInspected = true;
+                    say('Alte Standuhr', 'Die Uhr ist genau um 04:17 Uhr stehen geblieben! Die Ziffern 4 – 1 – 7 leuchten golden im Kerzenschein.');
+                    break;
+
+                case 'painting':
+                    if (!game.paintingMoved) {
+                        game.paintingMoved = true;
+                        playTone(260, 'triangle', 0.2, 0.1);
+                        say('Ölgemälde', 'Du schiebst das schwere Portrait beiseite – dahinter kommt ein massiver Wandtresor zum Vorschein!');
+                    } else if (!game.safeOpened) {
+                        openModal('safe-modal');
+                    } else {
+                        say('Offener Wandtresor', 'Der Tresor ist bereits leer. Du hast den Schlüsselschaft daraus geborgen.');
+                    }
+                    break;
+
+                case 'books':
+                    if (!game.inventory.some(i => i.id === 'crowbar') && !game.drawerPried) {
+                        addItem('crowbar', ' crowbar', 'Brecheisen', false);
+                        // schöneres Emoji setzen
+                        game.inventory[game.inventory.length - 1].icon = '🛠️';
+                        renderInventory();
+                        say('Bücherregal', 'Zwischen alten Lexika klemmt ein schweres Mini-Brecheisen! Du steckst es ein.');
+                    } else {
+                        playTone(320, 'sine', 0.1, 0.06);
+                        say('Bücherregal', 'Verstaubte Bände über Kriminologie und alte Schlösser.');
+                    }
+                    break;
+
+                case 'desk':
+                    if (game.drawerPried) {
+                        say('Schreibtisch', 'Die aufgebrochene Schublade ist leer. Den Schlüsselring hast du bereits.');
+                    } else if (game.selectedItem === 'crowbar') {
+                        game.drawerPried = true;
+                        removeItem('crowbar');
+                        addItem('key_bow', '⭕', 'Schlüsselring', true);
+                        say('Schreibtisch-Schublade', 'Knack! Mit dem Brecheisen springt das Schloss auf. Darin liegt Teil 1: der verzierte Schlüsselring!');
+                    } else {
+                        playTone(200, 'sawtooth', 0.14, 0.08);
+                        say('Mahagoni-Schreibtisch', 'Die mittlere Schublade klemmt fest. Mit einem stabilen Hebelwerkzeug ließe sie sich aufbrechen.');
+                    }
+                    break;
+
+                case 'bucket':
+                    if (!game.inventory.some(i => i.id === 'water') && !game.fireExtinguished) {
+                        addItem('water', '🪣', 'Wasserkrug', false);
+                        say('Messing-Wasserkrug', 'Ein schwerer Krug voller kaltem Löschwasser – ideal für offenes Feuer.');
+                    } else {
+                        say('Messing-Wasserkrug', 'Der Krug steht leer neben dem Kamin.');
+                    }
+                    break;
+
+                case 'fireplace':
+                    if (game.fireExtinguished) {
+                        say('Erloschener Kamin', 'In der kalten Asche glänzt nichts mehr – den Schlüsselbart hast du schon.');
+                    } else if (game.selectedItem === 'water') {
+                        game.fireExtinguished = true;
+                        removeItem('water');
+                        addItem('key_bit', '🦷', 'Schlüsselbart', true);
+                        say('Kamin', 'Zisch! Das Wasser löscht die Glut. In der Asche liegt feuerfestes Gold – Teil 2: der Schlüsselbart!');
+                    } else {
+                        playTone(180, 'sawtooth', 0.15, 0.08);
+                        say('Kaminfeuer', 'In der heißen Glut blitzt etwas Metallisches auf! Aber es ist viel zu heiß, um hineinzufassen.');
+                    }
+                    break;
+
+                case 'globe':
+                    if (!game.globeOpened) {
+                        game.globeOpened = true;
+                        say('Antiker Globus', 'Du drehst den Äquator-Ring nach rechts – ein Geheimfach öffnet sich! Darin liegt ein kleiner Zettel: „Schau hinter das Gemälde.“');
+                        playFoundSound();
+                    } else {
+                        say('Antiker Globus', 'Das Geheimfach im Globus ist geöffnet.');
+                    }
+                    break;
+
+                case 'door':
+                    if (game.selectedItem === 'master_key' || game.keyAssembled) {
+                        playFoundSound();
+                        const sec = Math.max(1, Math.round((Date.now() - game.startTime) / 1000));
+                        const min = Math.floor(sec / 60);
+                        const rem = sec % 60;
+                        document.getElementById('win-stats').textContent = `Ermittlungszeit: ${min} Min. ${rem} Sek.`;
+                        openModal('win-modal');
+                    } else {
+                        playTone(190, 'sawtooth', 0.16, 0.09);
+                        say('Schwere Eichentür', `Fest verschlossen! Du brauchst den vollständigen Goldenen Hauptschlüssel (${game.keyParts}/3 Teile gefunden).`);
+                    }
+                    break;
+            }
+        }
+
+        // --- 4. TRESOR-CODE LOGIK ---
+        function changeDigit(idx, delta) {
+            playTone(480, 'sine', 0.06, 0.07);
+            game.safeDigits[idx] = (game.safeDigits[idx] + delta + 10) % 10;
+            document.getElementById('d' + idx).textContent = game.safeDigits[idx];
+        }
+
+        function checkSafeCode() {
+            const code = game.safeDigits.join('');
+            if (code === '417') {
+                game.safeOpened = true;
+                closeModal('safe-modal');
+                addItem('key_shaft', '📏', 'Schlüsselschaft', true);
+                say('Tresor geöffnet!', 'Klick! Die Stahltür schwingt auf. Auf rotem Samt liegt Teil 3: der goldene Schlüsselschaft!');
+            } else {
+                playTone(160, 'sawtooth', 0.25, 0.12);
+                say('Falscher Code', 'Der Tresor bleibt verriegelt. Schau dir die Standuhr im Raum genauer an!');
+            }
+        }
+
+        // --- 5. HINWEIS-SYSTEM ---
+        function triggerHint() {
+            playTone(600, 'sine', 0.12, 0.08);
+            game.hintTimer = 180; // 3 Sekunden leuchten
+
+            if (game.keyAssembled) {
+                game.hintTarget = 'door';
+                say('Hinweis', 'Wähle den Goldenen Hauptschlüssel unten aus und tippe auf die Eichentür rechts!');
+            } else if (game.keyParts >= 3) {
+                game.hintTarget = null;
+                say('Hinweis', 'Du hast alle 3 Teile! Tippe unten rechts auf „Zusammensetzen!“, um den Schlüssel zu schmieden.');
+            } else if (!game.drawerPried) {
+                if (!game.inventory.some(i => i.id === 'crowbar')) {
+                    game.hintTarget = 'books';
+                    say('Hinweis', 'Im Bücherregal versteckt sich ein Werkzeug für die klemmende Schreibtisch-Schublade.');
+                } else {
+                    game.hintTarget = 'desk';
+                    say('Hinweis', 'Wähle das Brecheisen unten aus und tippe damit auf den Schreibtisch.');
+                }
+            } else if (!game.fireExtinguished) {
+                if (!game.inventory.some(i => i.id === 'water')) {
+                    game.hintTarget = 'bucket';
+                    say('Hinweis', 'Neben dem Kamin steht ein Wasserkrug – damit kannst du das Feuer löschen.');
+                } else {
+                    game.hintTarget = 'fireplace';
+                    say('Hinweis', 'Wähle den Wasserkrug unten aus und lösche damit das Kaminfeuer.');
+                }
+            } else if (!game.safeOpened) {
+                if (!game.paintingMoved) {
+                    game.hintTarget = 'painting';
+                    say('Hinweis', 'Hinter dem Ölgemälde an der Wand verbirgt sich ein Tresor.');
+                } else if (!game.clockInspected) {
+                    game.hintTarget = 'clock';
+                    say('Hinweis', 'Die Standuhr zeigt die 3-stellige Kombination für den Wandtresor.');
+                } else {
+                    game.hintTarget = 'painting';
+                    say('Hinweis', 'Gib den Code 4 - 1 - 7 am Wandtresor hinter dem Gemälde ein.');
+                }
+            }
+        }
+
+        // --- 6. HD CANVAS GRAFIK-ENGINE ---
+        const canvas = document.getElementById('scene');
+        const ctx = canvas.getContext('2d');
+
+        // Regen & Staub initialisieren
+        for (let i = 0; i < 45; i++) {
+            game.rainDrops.push({
+                x: Math.random() * 190,
+                y: Math.random() * 250,
+                speed: 4 + Math.random() * 4,
+                len: 10 + Math.random() * 12
+            });
+        }
+        for (let i = 0; i < 28; i++) {
+            game.particles.push({
+                x: Math.random() * SCENE_W,
+                y: Math.random() * SCENE_H,
+                r: 1 + Math.random() * 2.2,
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: -0.15 - Math.random() * 0.25,
+                alpha: 0.2 + Math.random() * 0.5
+            });
+        }
+
+        let transformCache = { scale: 1, offsetX: 0, offsetY: 0 };
+
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function drawScene(time) {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Cover-Skalierung (füllt Hoch- und Querformat bildschirmfüllend ohne Verzerrung)
+            const scale = Math.max(w / SCENE_W, h / SCENE_H);
+            const offsetX = (w - SCENE_W * scale) / 2;
+            const offsetY = (h - SCENE_H * scale) / 2;
+            transformCache = { scale, offsetX, offsetY };
+
+            ctx.save();
+            ctx.translate(offsetX, offsetY);
+            ctx.scale(scale, scale);
+
+            // 1. Tapete & Holzvertäfelung
+            const wallGrad = ctx.createLinearGradient(0, 0, 0, 520);
+            wallGrad.addColorStop(0, '#162133');
+            wallGrad.addColorStop(1, '#0f172a');
+            ctx.fillStyle = wallGrad;
+            ctx.fillRect(0, 0, SCENE_W, 520);
+
+            // Dezente vertikale Tapetenstreifen
+            ctx.fillStyle = 'rgba(255,255,255,0.02)';
+            for (let x = 0; x < SCENE_W; x += 40) {
+                ctx.fillRect(x, 0, 14, 520);
+            }
+
+            // Untere Holzvertäfelung
+            ctx.fillStyle = '#271710';
+            ctx.fillRect(0, 380, SCENE_W, 140);
+            ctx.fillStyle = '#3b2318';
+            ctx.fillRect(0, 376, SCENE_W, 8);
+
+            // 2. Parkettboden & Teppich
+            const floorGrad = ctx.createLinearGradient(0, 520, 0, SCENE_H);
+            floorGrad.addColorStop(0, '#1e110b');
+            floorGrad.addColorStop(1, '#0d0705');
+            ctx.fillStyle = floorGrad;
+            ctx.fillRect(0, 520, SCENE_W, 200);
+
+            // Perserteppich
+            ctx.fillStyle = '#581c24';
+            ctx.beginPath();
+            ctx.moveTo(260, 545);
+            ctx.lineTo(940, 545);
+            ctx.lineTo(1030, 695);
+            ctx.lineTo(170, 695);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            // 3. REGENFENSTER (links)
+            ctx.fillStyle = '#091326';
+            ctx.fillRect(70, 95, 190, 250);
+            // Mondlicht-Schein
+            const moonGrad = ctx.createRadialGradient(140, 150, 10, 140, 150, 110);
+            moonGrad.addColorStop(0, 'rgba(186, 230, 253, 0.35)');
+            moonGrad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+            ctx.fillStyle = moonGrad;
+            ctx.fillRect(70, 95, 190, 250);
+
+            // Animierte Regentropfen
+            ctx.strokeStyle = 'rgba(148, 197, 255, 0.45)';
+            ctx.lineWidth = 1.5;
+            game.rainDrops.forEach(d => {
+                d.y += d.speed;
+                d.x -= d.speed * 0.25;
+                if (d.y > 250) { d.y = 0; d.x = Math.random() * 190; }
+                if (d.x < 0) d.x += 190;
+                ctx.beginPath();
+                ctx.moveTo(70 + d.x, 95 + d.y);
+                ctx.lineTo(70 + d.x - 3, 95 + d.y + d.len);
+                ctx.stroke();
+            });
+
+            // Fensterrahmen & Sprossen
+            ctx.strokeStyle = '#3b2318';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(70, 95, 190, 250);
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(165, 95); ctx.lineTo(165, 345);
+            ctx.moveTo(70, 220); ctx.lineTo(260, 220);
+            ctx.stroke();
+
+            // 4. ÖLGEMÄLDE & TRESOR
+            // Tresor an der Wand (dahinter)
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(340, 130, 125, 115);
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(340, 130, 125, 115);
+            // Tresor-Rad
+            ctx.beginPath();
+            ctx.arc(402, 187, 24, 0, Math.PI * 2);
+            ctx.strokeStyle = game.safeOpened ? '#10b981' : '#fbbf24';
+            ctx.stroke();
+
+            // Ölgemälde (verschiebt sich nach links wenn angetippt)
+            const paintOffset = game.paintingMoved ? -115 : 0;
+            ctx.save();
+            ctx.translate(paintOffset, 0);
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(315, 115, 175, 145);
+            // Silhouette im Gemälde
+            ctx.fillStyle = '#475569';
+            ctx.beginPath();
+            ctx.arc(402, 168, 22, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(402, 235, 42, Math.PI, 0);
+            ctx.fill();
+            // Goldrahmen
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 9;
+            ctx.strokeRect(315, 115, 175, 145);
+            ctx.restore();
+
+            // 5. KAMIN & FEUER
+            ctx.fillStyle = '#291a14';
+            ctx.fillRect(300, 310, 205, 210);
+            ctx.fillStyle = '#452c20';
+            ctx.fillRect(288, 302, 229, 18);
+            // Feuerstelle
+            ctx.fillStyle = '#090707';
+            ctx.beginPath();
+            ctx.arc(402, 430, 68, Math.PI, 0);
+            ctx.lineTo(470, 520);
+            ctx.lineTo(334, 520);
+            ctx.closePath();
+            ctx.fill();
+
+            if (!game.fireExtinguished) {
+                const flicker = Math.sin(time * 0.012) * 6;
+                const fireGrad = ctx.createRadialGradient(402, 495, 5, 402, 480, 62 + flicker);
+                fireGrad.addColorStop(0, '#fef08a');
+                fireGrad.addColorStop(0.5, '#f97316');
+                fireGrad.addColorStop(1, 'rgba(220, 38, 38, 0)');
+                ctx.fillStyle = fireGrad;
+                ctx.beginPath();
+                ctx.arc(402, 485, 62 + flicker, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                // Graue Asche
+                ctx.fillStyle = '#475569';
+                ctx.beginPath();
+                ctx.ellipse(402, 512, 48, 10, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Messing-Wasserkrug neben Kamin
+            if (!game.inventory.some(i => i.id === 'water') && !game.fireExtinguished) {
+                ctx.fillStyle = '#d97706';
+                ctx.beginPath();
+                ctx.ellipse(560, 520, 24, 30, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#fbbf24';
+                ctx.fillRect(546, 482, 28, 12);
+            }
+
+            // 6. ALTE STANDUHR (Mitte)
+            ctx.fillStyle = '#331c12';
+            ctx.fillRect(535, 130, 105, 340);
+            ctx.beginPath();
+            ctx.arc(587, 130, 52, Math.PI, 0);
+            ctx.fill();
+            ctx.strokeStyle = '#5c3422';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(535, 130, 105, 340);
+            // Ziffernblatt
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath();
+            ctx.arc(587, 145, 34, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#b45309';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            // Zeiger auf 04:17
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(587, 145); ctx.lineTo(604, 156); // Stunden
+            ctx.moveTo(587, 145); ctx.lineTo(612, 138); // Minuten
+            ctx.stroke();
+            // Pendel
+            const swing = Math.sin(time * 0.003) * 0.15;
+            ctx.save();
+            ctx.translate(587, 230);
+            ctx.rotate(swing);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 140); ctx.stroke();
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath(); ctx.arc(0, 145, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            // 7. BÜCHERREGAL
+            ctx.fillStyle = '#29170f';
+            ctx.fillRect(685, 95, 225, 355);
+            ctx.strokeStyle = '#4a2b1d';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(685, 95, 225, 355);
+            const bookColors = ['#7f1d1d', '#1e3a8a', '#065f46', '#78350f', '#4c1d95', '#92400e'];
+            for (let row = 0; row < 4; row++) {
+                const sy = 175 + row * 82;
+                ctx.fillStyle = '#4a2b1d';
+                ctx.fillRect(688, sy, 219, 8);
+                for (let b = 0; b < 9; b++) {
+                    ctx.fillStyle = bookColors[(row * 3 + b) % bookColors.length];
+                    const bh = 52 + ((b * 7) % 16);
+                    ctx.fillRect(698 + b * 22, sy - bh, 18, bh);
+                }
+            }
+            // Brecheisen im Regal sichtbar solange nicht genommen
+            if (!game.inventory.some(i => i.id === 'crowbar') && !game.drawerPried) {
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.moveTo(860, 275);
+                ctx.lineTo(885, 335);
+                ctx.stroke();
+            }
+
+            // 8. SCHWERE EICHENTÜR (rechts)
+            ctx.fillStyle = '#3b2114';
+            ctx.fillRect(960, 90, 185, 430);
+            ctx.strokeStyle = '#5c3422';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(960, 90, 185, 430);
+            // Türfüllungen
+            ctx.strokeStyle = '#26140c';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(985, 120, 135, 150);
+            ctx.strokeRect(985, 300, 135, 180);
+            // Goldene Klinke & Schlüsselloch
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.arc(988, 315, 11, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#090d16';
+            ctx.beginPath();
+            ctx.arc(988, 338, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 9. ANTIKER GLOBUS (links vorne)
+            ctx.strokeStyle = '#78350f';
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.moveTo(175, 535); ctx.lineTo(145, 595);
+            ctx.moveTo(175, 535); ctx.lineTo(205, 595);
+            ctx.stroke();
+            ctx.fillStyle = '#0369a1';
+            ctx.beginPath();
+            ctx.arc(175, 480, 52, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#15803d';
+            ctx.beginPath();
+            ctx.arc(162, 468, 22, 0, Math.PI * 2);
+            ctx.arc(192, 492, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(175, 480, 58, -0.4, 2.7);
+            ctx.stroke();
+
+            // 10. MAHAGONI-SCHREIBTISCH (vorne rechts)
+            ctx.fillStyle = '#452214';
+            ctx.fillRect(640, 485, 290, 155);
+            ctx.fillStyle = '#63321e';
+            ctx.fillRect(625, 472, 320, 18);
+            // Schubladen
+            ctx.strokeStyle = '#29130a';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(665, 505, 240, 42);
+            ctx.strokeRect(665, 558, 240, 55);
+            // Messingknauf
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.arc(785, 526, 6, 0, Math.PI * 2);
+            ctx.fill();
+            // Schreibtischlampe (grüner Schirm)
+            ctx.fillStyle = '#d97706';
+            ctx.fillRect(865, 425, 8, 48);
+            ctx.fillStyle = '#059669';
+            ctx.beginPath();
+            ctx.ellipse(869, 422, 26, 12, 0, Math.PI, 0);
+            ctx.fill();
+            // Warmes Lampenlicht
+            const lampGlow = ctx.createRadialGradient(869, 435, 5, 869, 470, 140);
+            lampGlow.addColorStop(0, 'rgba(253, 224, 71, 0.28)');
+            lampGlow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+            ctx.fillStyle = lampGlow;
+            ctx.beginPath();
+            ctx.arc(869, 470, 140, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 11. SCHWEBENDE STAUBPARTIKEL
+            game.particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.y < 0) p.y = SCENE_H;
+                if (p.x < 0) p.x = SCENE_W;
+                if (p.x > SCENE_W) p.x = 0;
+                ctx.fillStyle = `rgba(254, 243, 199, ${p.alpha})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 12. HINWEIS-HIGHLIGHT (falls aktiv)
+            if (game.hintTarget && game.hintTimer > 0) {
+                game.hintTimer--;
+                const spot = HOTSPOTS.find(s => s.id === game.hintTarget);
+                if (spot) {
+                    const pulse = 0.5 + 0.5 * Math.sin(time * 0.01);
+                    ctx.strokeStyle = `rgba(251, 191, 36, ${0.4 + pulse * 0.6})`;
+                    ctx.lineWidth = 5;
+                    ctx.setLineDash([12, 8]);
+                    ctx.strokeRect(spot.x - 6, spot.y - 6, spot.w + 12, spot.h + 12);
+                    ctx.setLineDash([]);
+                }
+            }
+
+            // 13. TOUCH-RIPPLE EFFEKT
+            game.clickRipples = game.clickRipples.filter(r => r.alpha > 0.02);
+            game.clickRipples.forEach(r => {
+                r.radius += 2.2;
+                r.alpha *= 0.92;
+                ctx.strokeStyle = `rgba(251, 191, 36, ${r.alpha})`;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            ctx.restore();
+            requestAnimationFrame(drawScene);
+        }
+
+        // --- 7. TOUCH / KLICK EINGABE ---
+        canvas.addEventListener('pointerdown', (e) => {
+            if (!game.started) return;
+            const rect = canvas.getBoundingClientRect();
+            const dpr = canvas.width / rect.width;
+            const px = (e.clientX - rect.left) * dpr;
+            const py = (e.clientY - rect.top) * dpr;
+
+            const sx = (px - transformCache.offsetX) / transformCache.scale;
+            const sy = (py - transformCache.offsetY) / transformCache.scale;
+
+            game.clickRipples.push({ x: sx, y: sy, radius: 6, alpha: 0.95 });
+
+            // Trefferprüfung (von vorne nach hinten)
+            for (let i = HOTSPOTS.length - 1; i >= 0; i--) {
+                const s = HOTSPOTS[i];
+                if (sx >= s.x && sx <= s.x + s.w && sy >= s.y && sy <= s.y + s.h) {
+                    handleSpotClick(s.id);
+                    return;
+                }
+            }
+        });
+
+        // --- 8. STEUERUNG & MODALS ---
+        function startGame() {
+            playFoundSound();
+            game.started = true;
+            game.startTime = Date.now();
+            const startEl = document.getElementById('start-screen');
+            startEl.style.opacity = '0';
+            setTimeout(() => { startEl.style.display = 'none'; }, 550);
+            renderInventory();
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function resetGame() {
+            game.inventory = [];
+            game.selectedItem = null;
+            game.keyParts = 0;
+            game.keyAssembled = false;
+            game.paintingMoved = false;
+            game.safeOpened = false;
+            game.fireExtinguished = false;
+            game.drawerPried = false;
+            game.clockInspected = false;
+            game.globeOpened = false;
+            game.safeDigits = [0, 0, 0];
+            [0, 1, 2].forEach(i => document.getElementById('d' + i).textContent = '0');
+            document.getElementById('key-parts-count').textContent = '0 / 3';
+            game.startTime = Date.now();
+            closeModal('win-modal');
+            renderInventory();
+            say('Inspektor', 'Neue Ermittlung gestartet! Finde alle 3 Teile des Schlüssels.');
+        }
+
+        requestAnimationFrame(drawScene);
+    </script>
+</body>
+</html>
