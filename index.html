@@ -13,7 +13,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#0f172a">
 
-    <!-- Eigenes App-Icon (Lupe & Schlüssel) -->
+    <!-- Eigenes App-Icon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ccircle cx='220' cy='220' r='110' fill='none' stroke='%23f59e0b' stroke-width='32'/%3E%3Cline x1='300' y1='300' x2='410' y2='410' stroke='%23f59e0b' stroke-width='36' stroke-linecap='round'/%3E%3Ccircle cx='220' cy='220' r='36' fill='%23f59e0b'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ccircle cx='220' cy='220' r='110' fill='none' stroke='%23f59e0b' stroke-width='32'/%3E%3Cline x1='300' y1='300' x2='410' y2='410' stroke='%23f59e0b' stroke-width='36' stroke-linecap='round'/%3E%3Ccircle cx='220' cy='220' r='36' fill='%23f59e0b'/%3E%3C/svg%3E">
 
@@ -77,20 +77,20 @@
             font-weight: 800;
             font-size: 16px;
             letter-spacing: 0.5px;
-            padding: 15px 34px;
+            padding: 14px 30px;
             border: none;
             border-radius: 14px;
             box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
             cursor: pointer;
-            transition: transform 0.15s ease, filter 0.15s ease;
+            transition: transform 0.15s ease;
         }
         .btn-gold:active { transform: scale(0.96); }
         .btn-ghost {
-            margin-top: 14px;
-            background: rgba(255,255,255,0.07);
+            margin-top: 12px;
+            background: rgba(255,255,255,0.08);
             color: #cbd5e1;
-            border: 1px solid rgba(255,255,255,0.15);
-            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 10px 18px;
             border-radius: 12px;
             font-size: 13px;
             cursor: pointer;
@@ -107,7 +107,7 @@
             justify-content: center;
             background: #05070c;
         }
-        canvas {
+        canvas#scene {
             width: 100%;
             height: 100%;
             display: block;
@@ -152,13 +152,8 @@
             font-size: 12px;
             cursor: pointer;
         }
-        .hud-btn.active {
-            border-color: #fbbf24;
-            color: #fbbf24;
-            background: rgba(251, 191, 36, 0.15);
-        }
 
-        /* Detektiv-Notiz / Dialogbox */
+        /* Dialogbox */
         #dialogue-box {
             position: absolute;
             bottom: 12px;
@@ -172,7 +167,6 @@
             padding: 12px 15px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.65);
             z-index: 12;
-            transition: opacity 0.25s ease;
         }
         #dialogue-speaker {
             font-size: 11px;
@@ -188,7 +182,7 @@
             color: #f1f5f9;
         }
 
-        /* Untere Inventar- & Schlüssel-Werkbank */
+        /* Untere Inventar- & Werkbank-Leiste */
         #bottom-bar {
             background: #0f172a;
             border-top: 1px solid rgba(251, 191, 36, 0.25);
@@ -216,7 +210,6 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            position: relative;
             cursor: pointer;
             transition: all 0.15s ease;
         }
@@ -229,7 +222,6 @@
         .inv-slot span.icon { font-size: 22px; line-height: 1; }
         .inv-slot span.label { font-size: 9px; color: #cbd5e1; margin-top: 3px; max-width: 48px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-        /* Schlüssel-Fortschritt / Schmiede-Button */
         #key-forge {
             background: rgba(30, 41, 59, 0.95);
             border: 1.5px solid rgba(251, 191, 36, 0.35);
@@ -239,7 +231,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-width: 96px;
+            min-width: 100px;
             cursor: pointer;
         }
         #key-forge.ready {
@@ -250,61 +242,98 @@
         }
         @keyframes pulseGlow {
             0%, 100% { box-shadow: 0 0 8px rgba(245, 158, 11, 0.4); }
-            50% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.9); }
+            50% { box-shadow: 0 0 22px rgba(245, 158, 11, 0.95); }
         }
 
-        /* Modals (Tresor, Installieren, Sieg) */
+        /* Modals */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(5, 7, 12, 0.82);
-            backdrop-filter: blur(5px);
+            background: rgba(5, 7, 12, 0.85);
+            backdrop-filter: blur(6px);
             z-index: 60;
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
         }
         .modal-backdrop.open { display: flex; }
         .modal-card {
             background: #1e293b;
-            border: 1px solid rgba(251, 191, 36, 0.4);
-            border-radius: 18px;
-            padding: 22px;
-            max-width: 360px;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 390px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.85);
         }
-        .code-display {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin: 18px 0;
-        }
-        .digit-box {
-            width: 58px;
+
+        /* Tresor */
+        .code-display { display: flex; justify-content: center; gap: 10px; margin: 16px 0; }
+        .digit-box { width: 58px; background: #0f172a; border: 1.5px solid #fbbf24; border-radius: 12px; padding: 8px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .digit-btn { background: rgba(255,255,255,0.1); border: none; color: #fbbf24; width: 38px; height: 28px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .digit-val { font-size: 26px; font-weight: 800; color: #fef3c7; }
+
+        /* Schlüssel-Puzzle Werkbank */
+        .puzzle-board {
             background: #0f172a;
-            border: 1.5px solid #fbbf24;
+            border: 1.5px dashed rgba(251, 191, 36, 0.4);
+            border-radius: 16px;
+            padding: 14px 10px;
+            margin: 14px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .key-piece-slot {
+            width: 92px;
+            height: 112px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1.5px solid rgba(148, 163, 184, 0.3);
             border-radius: 12px;
-            padding: 8px 0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
-        }
-        .digit-btn {
-            background: rgba(255,255,255,0.1);
-            border: none;
-            color: #fbbf24;
-            width: 38px;
-            height: 28px;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: bold;
+            justify-content: center;
             cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            position: relative;
         }
-        .digit-val { font-size: 26px; font-weight: 800; color: #fef3c7; }
+        .key-piece-slot.aligned {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.14);
+        }
+        .key-svg-wrap {
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .rotate-hint {
+            font-size: 10px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+        .key-piece-slot.aligned .rotate-hint { color: #34d399; font-weight: 700; }
+
+        /* Dreh-Globus & Dreh-Schloss */
+        .dial-ring {
+            width: 150px;
+            height: 150px;
+            margin: 14px auto;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1e3a8a 0%, #0f172a 75%);
+            border: 4px solid #fbbf24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 25px rgba(251, 191, 36, 0.25);
+        }
     </style>
 </head>
 <body>
@@ -314,8 +343,8 @@
         <div class="badge ui-sans">Detektiv-Wimmelbild &bull; Fall #04</div>
         <h1>Das verschlossene<br>Arbeitszimmer</h1>
         <p class="subtitle ui-sans">
-            Professor von Berg ist spurlos verschwunden – und die schwere Eichentür fiel hinter dir ins Schloss.
-            Durchsuche das Zimmer, löse die Hinweise und setze die <strong>3 Teile des goldenen Hauptschlüssels</strong> zusammen!
+            Professor von Berg ist verschwunden – und die Eichentür fiel ins Schloss.
+            Untersuche den Raum, drehe Mechanismen, finde alle <strong>3 Schlüsselteile</strong> und setze sie auf der Werkbank zusammen!
         </p>
         <button class="btn-gold ui-sans" onclick="startGame()">🔍 Ermittlung starten</button>
         <button class="btn-ghost ui-sans" onclick="openModal('install-modal')">📲 Als App auf Handy speichern</button>
@@ -329,7 +358,7 @@
                 <strong id="key-parts-count" style="color:#fbbf24;">0 / 3</strong>
             </div>
             <div style="display:flex; gap:6px;">
-                <button class="hud-btn" id="hint-btn" onclick="triggerHint()">💡 Hinweis</button>
+                <button class="hud-btn" onclick="triggerHint()">💡 Hinweis</button>
                 <button class="hud-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
             </div>
         </div>
@@ -342,16 +371,99 @@
         </div>
     </div>
 
-    <!-- UNTERE INVENTAR- & SCHLÜSSEL-LEISTE -->
+    <!-- UNTERE INVENTAR- & WERKZEUGLEISTE -->
     <div id="bottom-bar" class="ui-sans">
         <div id="inventory-slots"></div>
-        <div id="key-forge" onclick="forgeKey()">
+        <div id="key-forge" onclick="openPuzzleOrUseKey()">
             <span style="font-size:20px;" id="forge-icon">🧩</span>
             <span style="font-size:10px; font-weight:700; margin-top:2px;" id="forge-label">Teile: 0/3</span>
         </div>
     </div>
 
-    <!-- MODAL: WANDTRESOR -->
+    <!-- MODAL 1: SCHLÜSSEL-PUZZLE (DREHEN & ZUSAMMENSETZEN) -->
+    <div id="puzzle-modal" class="modal-backdrop ui-sans">
+        <div class="modal-card">
+            <h3 style="color:#fef3c7; font-size:18px; margin-bottom:4px;">🗝️ Schlüssel-Werkbank</h3>
+            <p style="color:#cbd5e1; font-size:12.5px;">Tippe jedes Teil an, um es zu <strong>drehen</strong>, bis alle 3 Teile waagerecht einrasten!</p>
+
+            <div class="puzzle-board">
+                <!-- Teil 1: Schlüsselring (Links) -->
+                <div class="key-piece-slot" id="slot-p0" onclick="rotateKeyPiece(0)">
+                    <div class="key-svg-wrap" id="svg-p0">
+                        <svg viewBox="0 0 80 80" width="64" height="64">
+                            <circle cx="34" cy="40" r="22" fill="none" stroke="#fbbf24" stroke-width="8"/>
+                            <circle cx="34" cy="40" r="9" fill="none" stroke="#d97706" stroke-width="3"/>
+                            <rect x="54" y="34" width="22" height="12" rx="3" fill="#fbbf24"/>
+                        </svg>
+                    </div>
+                    <span class="rotate-hint" id="hint-p0">↻ Drehen</span>
+                </div>
+
+                <!-- Teil 2: Schlüsselschaft (Mitte) -->
+                <div class="key-piece-slot" id="slot-p1" onclick="rotateKeyPiece(1)">
+                    <div class="key-svg-wrap" id="svg-p1">
+                        <svg viewBox="0 0 80 80" width="64" height="64">
+                            <rect x="6" y="34" width="68" height="12" rx="3" fill="#fbbf24"/>
+                            <rect x="26" y="29" width="8" height="22" rx="2" fill="#d97706"/>
+                            <rect x="46" y="29" width="8" height="22" rx="2" fill="#d97706"/>
+                        </svg>
+                    </div>
+                    <span class="rotate-hint" id="hint-p1">↻ Drehen</span>
+                </div>
+
+                <!-- Teil 3: Schlüsselbart (Rechts) -->
+                <div class="key-piece-slot" id="slot-p2" onclick="rotateKeyPiece(2)">
+                    <div class="key-svg-wrap" id="svg-p2">
+                        <svg viewBox="0 0 80 80" width="64" height="64">
+                            <rect x="6" y="34" width="54" height="12" rx="4" fill="#fbbf24"/>
+                            <rect x="24" y="44" width="10" height="18" rx="2" fill="#f59e0b"/>
+                            <rect x="42" y="44" width="12" height="22" rx="2" fill="#fbbf24"/>
+                        </svg>
+                    </div>
+                    <span class="rotate-hint" id="hint-p2">↻ Drehen</span>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button class="btn-ghost" style="margin:0;" onclick="closeModal('puzzle-modal')">Schließen</button>
+                <button class="btn-gold" id="btn-weld-key" style="padding:11px 20px; font-size:14px; opacity:0.45;" onclick="finishKeyPuzzle()">✨ Verschmelzen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: DREH-GLOBUS -->
+    <div id="globe-modal" class="modal-backdrop ui-sans">
+        <div class="modal-card">
+            <h3 style="color:#fef3c7; font-size:18px; margin-bottom:4px;">🌍 Antiker Dreh-Globus</h3>
+            <p style="color:#cbd5e1; font-size:12.5px;">Drehe die Weltkugel mit den Pfeilen auf <strong>270° West</strong>, um das Geheimfach zu entriegeln!</p>
+            <div class="dial-ring">
+                <div id="globe-visual" style="font-size:68px; transition: transform 0.25s ease;">🌐</div>
+            </div>
+            <div style="font-size:18px; font-weight:800; color:#fbbf24; margin-bottom:14px;" id="globe-angle-text">0°</div>
+            <div style="display:flex; gap:10px; justify-content:center; margin-bottom:14px;">
+                <button class="btn-gold" style="padding:10px 18px; font-size:15px;" onclick="turnGlobe(-45)">↺ -45°</button>
+                <button class="btn-gold" style="padding:10px 18px; font-size:15px;" onclick="turnGlobe(45)">↻ +45°</button>
+            </div>
+            <button class="btn-ghost" style="margin:0;" onclick="closeModal('globe-modal')">Zurück zum Raum</button>
+        </div>
+    </div>
+
+    <!-- MODAL 3: TÜR-SCHLOSS DREHEN (FINALE) -->
+    <div id="lock-modal" class="modal-backdrop ui-sans">
+        <div class="modal-card">
+            <h3 style="color:#fef3c7; font-size:18px; margin-bottom:4px;">🚪 Eichentür-Schloss</h3>
+            <p style="color:#cbd5e1; font-size:12.5px;">Der Goldene Hauptschlüssel steckt! Drehe ihn zweimal nach rechts, um den Riegel zu öffnen.</p>
+            <div class="dial-ring" style="background:radial-gradient(circle, #452214 0%, #1c0d07 80%);">
+                <div id="lock-key-visual" style="font-size:64px; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);">🗝️</div>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button class="btn-ghost" style="margin:0;" onclick="closeModal('lock-modal')">Abbrechen</button>
+                <button class="btn-gold" style="padding:12px 24px;" onclick="turnDoorKey()">↻ Schlüssel drehen (<span id="lock-turns">0</span>/2)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: WANDTRESOR -->
     <div id="safe-modal" class="modal-backdrop ui-sans">
         <div class="modal-card">
             <h3 style="color:#fef3c7; font-size:18px; margin-bottom:6px;">🔒 Versteckter Wandtresor</h3>
@@ -380,7 +492,7 @@
         </div>
     </div>
 
-    <!-- MODAL: INSTALLIEREN -->
+    <!-- MODAL 5: INSTALLIEREN -->
     <div id="install-modal" class="modal-backdrop ui-sans">
         <div class="modal-card" style="text-align:left;">
             <h3 style="color:#fef3c7; font-size:18px; margin-bottom:10px;">📲 Als Vollbild-App installieren</h3>
@@ -394,15 +506,14 @@
         </div>
     </div>
 
-    <!-- MODAL: FALL GELÖST -->
+    <!-- MODAL 6: FALL GELÖST -->
     <div id="win-modal" class="modal-backdrop ui-sans">
         <div class="modal-card">
             <div style="font-size:46px; margin-bottom:8px;">🗝️✨</div>
             <div class="badge" style="display:inline-block;">Akte 04 Gelöst</div>
             <h2 style="color:#fef3c7; font-size:24px; margin-bottom:10px;">Entkommen!</h2>
             <p style="color:#cbd5e1; font-size:14px; line-height:1.55; margin-bottom:18px;">
-                Mit einem satten Klicken dreht sich der <strong>Goldene Hauptschlüssel</strong> im Schloss.
-                Du trittst hinaus in den Regen – mit dem geheimen Tagebuch des Professors in der Tasche!
+                Mit einem schweren Klacken springt der Riegel zurück. Du öffnest die Eichentür und trittst hinaus – mit dem Geheimnis des Professors in der Tasche!
             </p>
             <p id="win-stats" style="color:#fbbf24; font-size:13px; font-weight:700; margin-bottom:20px;"></p>
             <button class="btn-gold" style="width:100%;" onclick="resetGame()">🔄 Nochmal spielen</button>
@@ -410,7 +521,7 @@
     </div>
 
     <script>
-        // --- 1. DYNAMISCHES PWA MANIFEST ---
+        // --- 1. PWA MANIFEST ---
         (function setupPWA() {
             const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ccircle cx='220' cy='220' r='110' fill='none' stroke='%23f59e0b' stroke-width='32'/%3E%3Cline x1='300' y1='300' x2='410' y2='410' stroke='%23f59e0b' stroke-width='36' stroke-linecap='round'/%3E%3C/svg%3E";
             const manifest = {
@@ -432,7 +543,7 @@
             document.head.appendChild(link);
         })();
 
-        // --- 2. WEB AUDIO SOUND-EFFEKTE ---
+        // --- 2. SOUND-EFFEKTE ---
         let soundEnabled = true;
         let audioCtx = null;
 
@@ -464,7 +575,7 @@
             document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
         }
 
-        // --- 3. SPIELZUSTAND & RÄTSEL-LOGIK ---
+        // --- 3. SPIELZUSTAND ---
         const game = {
             started: false,
             startTime: 0,
@@ -472,12 +583,15 @@
             selectedItem: null,
             keyParts: 0,
             keyAssembled: false,
+            pieceAngles: [90, 180, 270], // Start-Verdrehung im Puzzle
             paintingMoved: false,
             safeOpened: false,
             fireExtinguished: false,
             drawerPried: false,
             clockInspected: false,
             globeOpened: false,
+            globeAngle: 0,
+            lockTurns: 0,
             hintTarget: null,
             hintTimer: 0,
             safeDigits: [0, 0, 0],
@@ -486,20 +600,19 @@
             clickRipples: []
         };
 
-        // Hitboxen in normierten Raum-Koordinaten (1200 x 720)
         const SCENE_W = 1200;
         const SCENE_H = 720;
 
         const HOTSPOTS = [
-            { id: 'window',   name: 'Regenfenster',     x: 70,  y: 95,  w: 190, h: 250 },
-            { id: 'painting', name: 'Ölgemälde',        x: 315, y: 115, w: 175, h: 145 },
-            { id: 'clock',    name: 'Alte Standuhr',    x: 530, y: 85,  w: 115, h: 370 },
-            { id: 'books',    name: 'Bücherregal',      x: 685, y: 95,  w: 225, h: 355 },
-            { id: 'door',     name: 'Eichentür',        x: 960, y: 90,  w: 185, h: 420 },
-            { id: 'fireplace',name: 'Kaminfeuer',       x: 300, y: 310, w: 205, h: 200 },
-            { id: 'desk',     name: 'Mahagoni-Schreibtisch', x: 640, y: 465, w: 290, h: 175 },
-            { id: 'globe',    name: 'Antiker Globus',   x: 110, y: 420, w: 130, h: 185 },
-            { id: 'bucket',   name: 'Messing-Wasserkrug', x: 525, y: 470, w: 75, h: 85 }
+            { id: 'window',   x: 70,  y: 95,  w: 190, h: 250 },
+            { id: 'painting', x: 315, y: 115, w: 175, h: 145 },
+            { id: 'clock',    x: 530, y: 85,  w: 115, h: 370 },
+            { id: 'books',    x: 685, y: 95,  w: 225, h: 355 },
+            { id: 'door',     x: 960, y: 90,  w: 185, h: 420 },
+            { id: 'fireplace',x: 300, y: 310, w: 205, h: 200 },
+            { id: 'desk',     x: 640, y: 465, w: 290, h: 175 },
+            { id: 'globe',    x: 110, y: 420, w: 130, h: 185 },
+            { id: 'bucket',   x: 525, y: 470, w: 75,  h: 85 }
         ];
 
         function say(speaker, text) {
@@ -557,8 +670,8 @@
                 fLabel.textContent = 'Bereit!';
             } else if (game.keyParts >= 3) {
                 forge.classList.add('ready');
-                fIcon.textContent = '✨';
-                fLabel.textContent = 'Zusammensetzen!';
+                fIcon.textContent = '🧩';
+                fLabel.textContent = 'Puzzle lösen!';
             } else {
                 forge.classList.remove('ready');
                 fIcon.textContent = '🧩';
@@ -566,7 +679,8 @@
             }
         }
 
-        function forgeKey() {
+        // --- 4. SCHLÜSSEL-DREHPUZZLE ---
+        function openPuzzleOrUseKey() {
             if (game.keyAssembled) {
                 selectItem('master_key');
                 return;
@@ -576,49 +690,121 @@
                 say('Werkbank', `Dir fehlen noch ${3 - game.keyParts} Schlüsselteil(e). Durchsuche das Arbeitszimmer weiter!`);
                 return;
             }
-            // 3 Teile entfernen und fertigen Schlüssel hinzufügen
+            updatePuzzleUI();
+            openModal('puzzle-modal');
+        }
+
+        function rotateKeyPiece(idx) {
+            playTone(460, 'triangle', 0.09, 0.1);
+            game.pieceAngles[idx] = (game.pieceAngles[idx] + 90) % 360;
+            updatePuzzleUI();
+        }
+
+        function updatePuzzleUI() {
+            let allAligned = true;
+            for (let i = 0; i < 3; i++) {
+                const angle = game.pieceAngles[i];
+                const slot = document.getElementById('slot-p' + i);
+                const svg = document.getElementById('svg-p' + i);
+                const hint = document.getElementById('hint-p' + i);
+
+                svg.style.transform = `rotate(${angle}deg)`;
+                if (angle === 0) {
+                    slot.classList.add('aligned');
+                    hint.textContent = '✓ Rastet ein';
+                } else {
+                    slot.classList.remove('aligned');
+                    hint.textContent = '↻ Drehen';
+                    allAligned = false;
+                }
+            }
+            const btn = document.getElementById('btn-weld-key');
+            btn.style.opacity = allAligned ? '1' : '0.45';
+        }
+
+        function finishKeyPuzzle() {
+            if (game.pieceAngles.some(a => a !== 0)) {
+                playTone(200, 'sawtooth', 0.15, 0.1);
+                say('Werkbank', 'Drehe erst alle 3 Teile so, dass sie waagerecht zueinander passen!');
+                return;
+            }
             game.inventory = game.inventory.filter(i => !i.isKeyPart);
             game.keyAssembled = true;
+            closeModal('puzzle-modal');
             addItem('master_key', '🗝️', 'Hauptschlüssel', false);
             game.selectedItem = 'master_key';
             renderInventory();
-            say('Meisterstück!', 'Du hast alle 3 Teile zum Goldenen Hauptschlüssel zusammengesetzt! Benutze ihn jetzt an der Eichentür.');
+            say('Meisterstück!', 'Alle 3 Teile sind eingerastet! Wähle den Goldenen Hauptschlüssel und tippe auf die Eichentür.');
         }
 
+        // --- 5. GLOBUS & TÜR-SCHLOSS DREHEN ---
+        function turnGlobe(delta) {
+            playTone(340, 'sine', 0.08, 0.09);
+            game.globeAngle = (game.globeAngle + delta + 360) % 360;
+            document.getElementById('globe-visual').style.transform = `rotate(${game.globeAngle}deg)`;
+            document.getElementById('globe-angle-text').textContent = `${game.globeAngle}°`;
+
+            if (game.globeAngle === 270 && !game.globeOpened) {
+                game.globeOpened = true;
+                playFoundSound();
+                setTimeout(() => {
+                    closeModal('globe-modal');
+                    say('Geheimfach im Globus!', 'Klick! Bei 270° öffnet sich eine Klappe im Globus. Darin liegt ein Zettel: „Schau hinter das Ölgemälde!“');
+                }, 350);
+            }
+        }
+
+        function turnDoorKey() {
+            game.lockTurns++;
+            playTone(300 + game.lockTurns * 140, 'triangle', 0.18, 0.14);
+            document.getElementById('lock-key-visual').style.transform = `rotate(${game.lockTurns * 90}deg)`;
+            document.getElementById('lock-turns').textContent = game.lockTurns;
+
+            if (game.lockTurns >= 2) {
+                playFoundSound();
+                setTimeout(() => {
+                    closeModal('lock-modal');
+                    const sec = Math.max(1, Math.round((Date.now() - game.startTime) / 1000));
+                    const min = Math.floor(sec / 60);
+                    const rem = sec % 60;
+                    document.getElementById('win-stats').textContent = `Ermittlungszeit: ${min} Min. ${rem} Sek.`;
+                    openModal('win-modal');
+                }, 400);
+            }
+        }
+
+        // --- 6. RAUM-INTERAKTIONEN ---
         function handleSpotClick(spotId) {
             game.hintTarget = null;
 
             switch (spotId) {
                 case 'window':
                     playTone(300, 'sine', 0.1, 0.07);
-                    say('Regenfenster', 'Draußen prasselt der Regen gegen die Scheiben. Auf dem Fensterbrett ist eine Notiz eingeritzt: „Die Zeit kennt den Code.“');
+                    say('Regenfenster', 'Draußen prasselt der Regen. Auf dem Fensterbrett steht eingeritzt: „Die Zeit kennt den Code – und der Globus zeigt auf 270°.“');
                     break;
 
                 case 'clock':
                     playTone(440, 'triangle', 0.18, 0.09);
                     game.clockInspected = true;
-                    say('Alte Standuhr', 'Die Uhr ist genau um 04:17 Uhr stehen geblieben! Die Ziffern 4 – 1 – 7 leuchten golden im Kerzenschein.');
+                    say('Alte Standuhr', 'Die Uhr ist genau um 04:17 Uhr stehen geblieben! Die Ziffern 4 – 1 – 7 schimmern golden.');
                     break;
 
                 case 'painting':
                     if (!game.paintingMoved) {
                         game.paintingMoved = true;
                         playTone(260, 'triangle', 0.2, 0.1);
-                        say('Ölgemälde', 'Du schiebst das schwere Portrait beiseite – dahinter kommt ein massiver Wandtresor zum Vorschein!');
+                        say('Ölgemälde', 'Du schiebst das schwere Portrait zur Seite – dahinter erscheint ein versteckter Wandtresor!');
                     } else if (!game.safeOpened) {
                         openModal('safe-modal');
                     } else {
-                        say('Offener Wandtresor', 'Der Tresor ist bereits leer. Du hast den Schlüsselschaft daraus geborgen.');
+                        say('Offener Wandtresor', 'Der Tresor ist leer. Du hast den Schlüsselschaft daraus geborgen.');
                     }
                     break;
 
                 case 'books':
                     if (!game.inventory.some(i => i.id === 'crowbar') && !game.drawerPried) {
-                        addItem('crowbar', ' crowbar', 'Brecheisen', false);
-                        // schöneres Emoji setzen
-                        game.inventory[game.inventory.length - 1].icon = '🛠️';
-                        renderInventory();
-                        say('Bücherregal', 'Zwischen alten Lexika klemmt ein schweres Mini-Brecheisen! Du steckst es ein.');
+                        addItem('crowbar', '🛠️', 'Brecheisen', false);
+                        say('Bücherregal', 'Zwischen alten Lexika klemmt ein stabiles Mini-Brecheisen! Du steckst es ein.');
                     } else {
                         playTone(320, 'sine', 0.1, 0.06);
                         say('Bücherregal', 'Verstaubte Bände über Kriminologie und alte Schlösser.');
@@ -632,17 +818,17 @@
                         game.drawerPried = true;
                         removeItem('crowbar');
                         addItem('key_bow', '⭕', 'Schlüsselring', true);
-                        say('Schreibtisch-Schublade', 'Knack! Mit dem Brecheisen springt das Schloss auf. Darin liegt Teil 1: der verzierte Schlüsselring!');
+                        say('Schreibtisch-Schublade', 'Knack! Mit dem Brecheisen springt die Schublade auf. Darin liegt Teil 1: der verzierte Schlüsselring!');
                     } else {
                         playTone(200, 'sawtooth', 0.14, 0.08);
-                        say('Mahagoni-Schreibtisch', 'Die mittlere Schublade klemmt fest. Mit einem stabilen Hebelwerkzeug ließe sie sich aufbrechen.');
+                        say('Mahagoni-Schreibtisch', 'Die mittlere Schublade klemmt fest. Mit einem Hebelwerkzeug ließe sie sich aufbrechen.');
                     }
                     break;
 
                 case 'bucket':
                     if (!game.inventory.some(i => i.id === 'water') && !game.fireExtinguished) {
                         addItem('water', '🪣', 'Wasserkrug', false);
-                        say('Messing-Wasserkrug', 'Ein schwerer Krug voller kaltem Löschwasser – ideal für offenes Feuer.');
+                        say('Messing-Wasserkrug', 'Ein schwerer Krug voller kaltem Wasser – ideal, um das Feuer zu löschen.');
                     } else {
                         say('Messing-Wasserkrug', 'Der Krug steht leer neben dem Kamin.');
                     }
@@ -650,45 +836,41 @@
 
                 case 'fireplace':
                     if (game.fireExtinguished) {
-                        say('Erloschener Kamin', 'In der kalten Asche glänzt nichts mehr – den Schlüsselbart hast du schon.');
+                        say('Erloschener Kamin', 'In der kalten Asche liegt nichts mehr – den Schlüsselbart hast du schon.');
                     } else if (game.selectedItem === 'water') {
                         game.fireExtinguished = true;
                         removeItem('water');
                         addItem('key_bit', '🦷', 'Schlüsselbart', true);
-                        say('Kamin', 'Zisch! Das Wasser löscht die Glut. In der Asche liegt feuerfestes Gold – Teil 2: der Schlüsselbart!');
+                        say('Kamin', 'Zisch! Das Wasser löscht die Glut. In der Asche glänzt Teil 2: der goldene Schlüsselbart!');
                     } else {
                         playTone(180, 'sawtooth', 0.15, 0.08);
-                        say('Kaminfeuer', 'In der heißen Glut blitzt etwas Metallisches auf! Aber es ist viel zu heiß, um hineinzufassen.');
+                        say('Kaminfeuer', 'In der heißen Glut blitzt etwas Metallisches auf! Aber ohne Wasser verbrennst du dir die Finger.');
                     }
                     break;
 
                 case 'globe':
                     if (!game.globeOpened) {
-                        game.globeOpened = true;
-                        say('Antiker Globus', 'Du drehst den Äquator-Ring nach rechts – ein Geheimfach öffnet sich! Darin liegt ein kleiner Zettel: „Schau hinter das Gemälde.“');
-                        playFoundSound();
+                        openModal('globe-modal');
                     } else {
-                        say('Antiker Globus', 'Das Geheimfach im Globus ist geöffnet.');
+                        say('Antiker Globus', 'Im Geheimfach bei 270° stand der Hinweis auf das Ölgemälde.');
                     }
                     break;
 
                 case 'door':
                     if (game.selectedItem === 'master_key' || game.keyAssembled) {
-                        playFoundSound();
-                        const sec = Math.max(1, Math.round((Date.now() - game.startTime) / 1000));
-                        const min = Math.floor(sec / 60);
-                        const rem = sec % 60;
-                        document.getElementById('win-stats').textContent = `Ermittlungszeit: ${min} Min. ${rem} Sek.`;
-                        openModal('win-modal');
+                        game.lockTurns = 0;
+                        document.getElementById('lock-turns').textContent = '0';
+                        document.getElementById('lock-key-visual').style.transform = 'rotate(0deg)';
+                        openModal('lock-modal');
                     } else {
                         playTone(190, 'sawtooth', 0.16, 0.09);
-                        say('Schwere Eichentür', `Fest verschlossen! Du brauchst den vollständigen Goldenen Hauptschlüssel (${game.keyParts}/3 Teile gefunden).`);
+                        say('Schwere Eichentür', `Fest verschlossen! Du brauchst den zusammengesetzten Goldenen Hauptschlüssel (${game.keyParts}/3 Teile gefunden).`);
                     }
                     break;
             }
         }
 
-        // --- 4. TRESOR-CODE LOGIK ---
+        // --- 7. TRESOR-CODE ---
         function changeDigit(idx, delta) {
             playTone(480, 'sine', 0.06, 0.07);
             game.safeDigits[idx] = (game.safeDigits[idx] + delta + 10) % 10;
@@ -696,8 +878,7 @@
         }
 
         function checkSafeCode() {
-            const code = game.safeDigits.join('');
-            if (code === '417') {
+            if (game.safeDigits.join('') === '417') {
                 game.safeOpened = true;
                 closeModal('safe-modal');
                 addItem('key_shaft', '📏', 'Schlüsselschaft', true);
@@ -708,21 +889,21 @@
             }
         }
 
-        // --- 5. HINWEIS-SYSTEM ---
+        // --- 8. HINWEIS-SYSTEM ---
         function triggerHint() {
             playTone(600, 'sine', 0.12, 0.08);
-            game.hintTimer = 180; // 3 Sekunden leuchten
+            game.hintTimer = 180;
 
             if (game.keyAssembled) {
                 game.hintTarget = 'door';
-                say('Hinweis', 'Wähle den Goldenen Hauptschlüssel unten aus und tippe auf die Eichentür rechts!');
+                say('Hinweis', 'Tippe auf die Eichentür rechts und drehe den Goldenen Hauptschlüssel im Schloss!');
             } else if (game.keyParts >= 3) {
                 game.hintTarget = null;
-                say('Hinweis', 'Du hast alle 3 Teile! Tippe unten rechts auf „Zusammensetzen!“, um den Schlüssel zu schmieden.');
+                say('Hinweis', 'Du hast alle 3 Teile! Tippe unten rechts auf „Puzzle lösen!“ und drehe die Teile zurecht.');
             } else if (!game.drawerPried) {
                 if (!game.inventory.some(i => i.id === 'crowbar')) {
                     game.hintTarget = 'books';
-                    say('Hinweis', 'Im Bücherregal versteckt sich ein Werkzeug für die klemmende Schreibtisch-Schublade.');
+                    say('Hinweis', 'Im Bücherregal steckt ein Brecheisen für die Schreibtisch-Schublade.');
                 } else {
                     game.hintTarget = 'desk';
                     say('Hinweis', 'Wähle das Brecheisen unten aus und tippe damit auf den Schreibtisch.');
@@ -730,7 +911,7 @@
             } else if (!game.fireExtinguished) {
                 if (!game.inventory.some(i => i.id === 'water')) {
                     game.hintTarget = 'bucket';
-                    say('Hinweis', 'Neben dem Kamin steht ein Wasserkrug – damit kannst du das Feuer löschen.');
+                    say('Hinweis', 'Neben dem Kamin steht ein Wasserkrug zum Löschen des Feuers.');
                 } else {
                     game.hintTarget = 'fireplace';
                     say('Hinweis', 'Wähle den Wasserkrug unten aus und lösche damit das Kaminfeuer.');
@@ -738,10 +919,10 @@
             } else if (!game.safeOpened) {
                 if (!game.paintingMoved) {
                     game.hintTarget = 'painting';
-                    say('Hinweis', 'Hinter dem Ölgemälde an der Wand verbirgt sich ein Tresor.');
+                    say('Hinweis', 'Schiebe das Ölgemälde an der Wand beiseite.');
                 } else if (!game.clockInspected) {
                     game.hintTarget = 'clock';
-                    say('Hinweis', 'Die Standuhr zeigt die 3-stellige Kombination für den Wandtresor.');
+                    say('Hinweis', 'Die Standuhr zeigt die 3-stellige Kombination (4 - 1 - 7).');
                 } else {
                     game.hintTarget = 'painting';
                     say('Hinweis', 'Gib den Code 4 - 1 - 7 am Wandtresor hinter dem Gemälde ein.');
@@ -749,28 +930,15 @@
             }
         }
 
-        // --- 6. HD CANVAS GRAFIK-ENGINE ---
+        // --- 9. HD CANVAS GRAFIK ---
         const canvas = document.getElementById('scene');
         const ctx = canvas.getContext('2d');
 
-        // Regen & Staub initialisieren
         for (let i = 0; i < 45; i++) {
-            game.rainDrops.push({
-                x: Math.random() * 190,
-                y: Math.random() * 250,
-                speed: 4 + Math.random() * 4,
-                len: 10 + Math.random() * 12
-            });
+            game.rainDrops.push({ x: Math.random() * 190, y: Math.random() * 250, speed: 4 + Math.random() * 4, len: 10 + Math.random() * 12 });
         }
         for (let i = 0; i < 28; i++) {
-            game.particles.push({
-                x: Math.random() * SCENE_W,
-                y: Math.random() * SCENE_H,
-                r: 1 + Math.random() * 2.2,
-                vx: (Math.random() - 0.5) * 0.3,
-                vy: -0.15 - Math.random() * 0.25,
-                alpha: 0.2 + Math.random() * 0.5
-            });
+            game.particles.push({ x: Math.random() * SCENE_W, y: Math.random() * SCENE_H, r: 1 + Math.random() * 2.2, vx: (Math.random() - 0.5) * 0.3, vy: -0.15 - Math.random() * 0.25, alpha: 0.2 + Math.random() * 0.5 });
         }
 
         let transformCache = { scale: 1, offsetX: 0, offsetY: 0 };
@@ -789,7 +957,6 @@
             const h = canvas.height;
             ctx.clearRect(0, 0, w, h);
 
-            // Cover-Skalierung (füllt Hoch- und Querformat bildschirmfüllend ohne Verzerrung)
             const scale = Math.max(w / SCENE_W, h / SCENE_H);
             const offsetX = (w - SCENE_W * scale) / 2;
             const offsetY = (h - SCENE_H * scale) / 2;
@@ -799,56 +966,46 @@
             ctx.translate(offsetX, offsetY);
             ctx.scale(scale, scale);
 
-            // 1. Tapete & Holzvertäfelung
+            // Wand & Vertäfelung
             const wallGrad = ctx.createLinearGradient(0, 0, 0, 520);
             wallGrad.addColorStop(0, '#162133');
             wallGrad.addColorStop(1, '#0f172a');
             ctx.fillStyle = wallGrad;
             ctx.fillRect(0, 0, SCENE_W, 520);
 
-            // Dezente vertikale Tapetenstreifen
             ctx.fillStyle = 'rgba(255,255,255,0.02)';
-            for (let x = 0; x < SCENE_W; x += 40) {
-                ctx.fillRect(x, 0, 14, 520);
-            }
+            for (let x = 0; x < SCENE_W; x += 40) ctx.fillRect(x, 0, 14, 520);
 
-            // Untere Holzvertäfelung
             ctx.fillStyle = '#271710';
             ctx.fillRect(0, 380, SCENE_W, 140);
             ctx.fillStyle = '#3b2318';
             ctx.fillRect(0, 376, SCENE_W, 8);
 
-            // 2. Parkettboden & Teppich
+            // Boden & Teppich
             const floorGrad = ctx.createLinearGradient(0, 520, 0, SCENE_H);
             floorGrad.addColorStop(0, '#1e110b');
             floorGrad.addColorStop(1, '#0d0705');
             ctx.fillStyle = floorGrad;
             ctx.fillRect(0, 520, SCENE_W, 200);
 
-            // Perserteppich
             ctx.fillStyle = '#581c24';
             ctx.beginPath();
-            ctx.moveTo(260, 545);
-            ctx.lineTo(940, 545);
-            ctx.lineTo(1030, 695);
-            ctx.lineTo(170, 695);
+            ctx.moveTo(260, 545); ctx.lineTo(940, 545); ctx.lineTo(1030, 695); ctx.lineTo(170, 695);
             ctx.closePath();
             ctx.fill();
             ctx.strokeStyle = '#d97706';
             ctx.lineWidth = 4;
             ctx.stroke();
 
-            // 3. REGENFENSTER (links)
+            // Regenfenster
             ctx.fillStyle = '#091326';
             ctx.fillRect(70, 95, 190, 250);
-            // Mondlicht-Schein
             const moonGrad = ctx.createRadialGradient(140, 150, 10, 140, 150, 110);
             moonGrad.addColorStop(0, 'rgba(186, 230, 253, 0.35)');
             moonGrad.addColorStop(1, 'rgba(186, 230, 253, 0)');
             ctx.fillStyle = moonGrad;
             ctx.fillRect(70, 95, 190, 250);
 
-            // Animierte Regentropfen
             ctx.strokeStyle = 'rgba(148, 197, 255, 0.45)';
             ctx.lineWidth = 1.5;
             game.rainDrops.forEach(d => {
@@ -862,7 +1019,6 @@
                 ctx.stroke();
             });
 
-            // Fensterrahmen & Sprossen
             ctx.strokeStyle = '#3b2318';
             ctx.lineWidth = 10;
             ctx.strokeRect(70, 95, 190, 250);
@@ -872,50 +1028,39 @@
             ctx.moveTo(70, 220); ctx.lineTo(260, 220);
             ctx.stroke();
 
-            // 4. ÖLGEMÄLDE & TRESOR
-            // Tresor an der Wand (dahinter)
+            // Tresor & Ölgemälde
             ctx.fillStyle = '#334155';
             ctx.fillRect(340, 130, 125, 115);
             ctx.strokeStyle = '#94a3b8';
             ctx.lineWidth = 4;
             ctx.strokeRect(340, 130, 125, 115);
-            // Tresor-Rad
             ctx.beginPath();
             ctx.arc(402, 187, 24, 0, Math.PI * 2);
             ctx.strokeStyle = game.safeOpened ? '#10b981' : '#fbbf24';
             ctx.stroke();
 
-            // Ölgemälde (verschiebt sich nach links wenn angetippt)
             const paintOffset = game.paintingMoved ? -115 : 0;
             ctx.save();
             ctx.translate(paintOffset, 0);
             ctx.fillStyle = '#1e293b';
             ctx.fillRect(315, 115, 175, 145);
-            // Silhouette im Gemälde
             ctx.fillStyle = '#475569';
-            ctx.beginPath();
-            ctx.arc(402, 168, 22, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(402, 235, 42, Math.PI, 0);
-            ctx.fill();
-            // Goldrahmen
+            ctx.beginPath(); ctx.arc(402, 168, 22, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(402, 235, 42, Math.PI, 0); ctx.fill();
             ctx.strokeStyle = '#d97706';
             ctx.lineWidth = 9;
             ctx.strokeRect(315, 115, 175, 145);
             ctx.restore();
 
-            // 5. KAMIN & FEUER
+            // Kamin & Feuer
             ctx.fillStyle = '#291a14';
             ctx.fillRect(300, 310, 205, 210);
             ctx.fillStyle = '#452c20';
             ctx.fillRect(288, 302, 229, 18);
-            // Feuerstelle
             ctx.fillStyle = '#090707';
             ctx.beginPath();
             ctx.arc(402, 430, 68, Math.PI, 0);
-            ctx.lineTo(470, 520);
-            ctx.lineTo(334, 520);
+            ctx.lineTo(470, 520); ctx.lineTo(334, 520);
             ctx.closePath();
             ctx.fill();
 
@@ -926,52 +1071,38 @@
                 fireGrad.addColorStop(0.5, '#f97316');
                 fireGrad.addColorStop(1, 'rgba(220, 38, 38, 0)');
                 ctx.fillStyle = fireGrad;
-                ctx.beginPath();
-                ctx.arc(402, 485, 62 + flicker, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(402, 485, 62 + flicker, 0, Math.PI * 2); ctx.fill();
             } else {
-                // Graue Asche
                 ctx.fillStyle = '#475569';
-                ctx.beginPath();
-                ctx.ellipse(402, 512, 48, 10, 0, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.ellipse(402, 512, 48, 10, 0, 0, Math.PI * 2); ctx.fill();
             }
 
-            // Messing-Wasserkrug neben Kamin
             if (!game.inventory.some(i => i.id === 'water') && !game.fireExtinguished) {
                 ctx.fillStyle = '#d97706';
-                ctx.beginPath();
-                ctx.ellipse(560, 520, 24, 30, 0, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.ellipse(560, 520, 24, 30, 0, 0, Math.PI * 2); ctx.fill();
                 ctx.fillStyle = '#fbbf24';
                 ctx.fillRect(546, 482, 28, 12);
             }
 
-            // 6. ALTE STANDUHR (Mitte)
+            // Standuhr
             ctx.fillStyle = '#331c12';
             ctx.fillRect(535, 130, 105, 340);
-            ctx.beginPath();
-            ctx.arc(587, 130, 52, Math.PI, 0);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(587, 130, 52, Math.PI, 0); ctx.fill();
             ctx.strokeStyle = '#5c3422';
             ctx.lineWidth = 4;
             ctx.strokeRect(535, 130, 105, 340);
-            // Ziffernblatt
             ctx.fillStyle = '#fef3c7';
-            ctx.beginPath();
-            ctx.arc(587, 145, 34, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(587, 145, 34, 0, Math.PI * 2); ctx.fill();
             ctx.strokeStyle = '#b45309';
             ctx.lineWidth = 3;
             ctx.stroke();
-            // Zeiger auf 04:17
             ctx.strokeStyle = '#0f172a';
             ctx.lineWidth = 3;
             ctx.beginPath();
-            ctx.moveTo(587, 145); ctx.lineTo(604, 156); // Stunden
-            ctx.moveTo(587, 145); ctx.lineTo(612, 138); // Minuten
+            ctx.moveTo(587, 145); ctx.lineTo(604, 156);
+            ctx.moveTo(587, 145); ctx.lineTo(612, 138);
             ctx.stroke();
-            // Pendel
+
             const swing = Math.sin(time * 0.003) * 0.15;
             ctx.save();
             ctx.translate(587, 230);
@@ -983,7 +1114,7 @@
             ctx.beginPath(); ctx.arc(0, 145, 16, 0, Math.PI * 2); ctx.fill();
             ctx.restore();
 
-            // 7. BÜCHERREGAL
+            // Bücherregal
             ctx.fillStyle = '#29170f';
             ctx.fillRect(685, 95, 225, 355);
             ctx.strokeStyle = '#4a2b1d';
@@ -1000,38 +1131,28 @@
                     ctx.fillRect(698 + b * 22, sy - bh, 18, bh);
                 }
             }
-            // Brecheisen im Regal sichtbar solange nicht genommen
             if (!game.inventory.some(i => i.id === 'crowbar') && !game.drawerPried) {
                 ctx.strokeStyle = '#94a3b8';
                 ctx.lineWidth = 5;
-                ctx.beginPath();
-                ctx.moveTo(860, 275);
-                ctx.lineTo(885, 335);
-                ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(860, 275); ctx.lineTo(885, 335); ctx.stroke();
             }
 
-            // 8. SCHWERE EICHENTÜR (rechts)
+            // Eichentür
             ctx.fillStyle = '#3b2114';
             ctx.fillRect(960, 90, 185, 430);
             ctx.strokeStyle = '#5c3422';
             ctx.lineWidth = 8;
             ctx.strokeRect(960, 90, 185, 430);
-            // Türfüllungen
             ctx.strokeStyle = '#26140c';
             ctx.lineWidth = 4;
             ctx.strokeRect(985, 120, 135, 150);
             ctx.strokeRect(985, 300, 135, 180);
-            // Goldene Klinke & Schlüsselloch
             ctx.fillStyle = '#fbbf24';
-            ctx.beginPath();
-            ctx.arc(988, 315, 11, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(988, 315, 11, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#090d16';
-            ctx.beginPath();
-            ctx.arc(988, 338, 4, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(988, 338, 4, 0, Math.PI * 2); ctx.fill();
 
-            // 9. ANTIKER GLOBUS (links vorne)
+            // Globus
             ctx.strokeStyle = '#78350f';
             ctx.lineWidth = 7;
             ctx.beginPath();
@@ -1039,9 +1160,7 @@
             ctx.moveTo(175, 535); ctx.lineTo(205, 595);
             ctx.stroke();
             ctx.fillStyle = '#0369a1';
-            ctx.beginPath();
-            ctx.arc(175, 480, 52, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(175, 480, 52, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#15803d';
             ctx.beginPath();
             ctx.arc(162, 468, 22, 0, Math.PI * 2);
@@ -1049,55 +1168,41 @@
             ctx.fill();
             ctx.strokeStyle = '#fbbf24';
             ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.arc(175, 480, 58, -0.4, 2.7);
-            ctx.stroke();
+            ctx.beginPath(); ctx.arc(175, 480, 58, -0.4, 2.7); ctx.stroke();
 
-            // 10. MAHAGONI-SCHREIBTISCH (vorne rechts)
+            // Schreibtisch
             ctx.fillStyle = '#452214';
             ctx.fillRect(640, 485, 290, 155);
             ctx.fillStyle = '#63321e';
             ctx.fillRect(625, 472, 320, 18);
-            // Schubladen
             ctx.strokeStyle = '#29130a';
             ctx.lineWidth = 3;
             ctx.strokeRect(665, 505, 240, 42);
             ctx.strokeRect(665, 558, 240, 55);
-            // Messingknauf
             ctx.fillStyle = '#fbbf24';
-            ctx.beginPath();
-            ctx.arc(785, 526, 6, 0, Math.PI * 2);
-            ctx.fill();
-            // Schreibtischlampe (grüner Schirm)
+            ctx.beginPath(); ctx.arc(785, 526, 6, 0, Math.PI * 2); ctx.fill();
+
             ctx.fillStyle = '#d97706';
             ctx.fillRect(865, 425, 8, 48);
             ctx.fillStyle = '#059669';
-            ctx.beginPath();
-            ctx.ellipse(869, 422, 26, 12, 0, Math.PI, 0);
-            ctx.fill();
-            // Warmes Lampenlicht
+            ctx.beginPath(); ctx.ellipse(869, 422, 26, 12, 0, Math.PI, 0); ctx.fill();
             const lampGlow = ctx.createRadialGradient(869, 435, 5, 869, 470, 140);
             lampGlow.addColorStop(0, 'rgba(253, 224, 71, 0.28)');
             lampGlow.addColorStop(1, 'rgba(253, 224, 71, 0)');
             ctx.fillStyle = lampGlow;
-            ctx.beginPath();
-            ctx.arc(869, 470, 140, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(869, 470, 140, 0, Math.PI * 2); ctx.fill();
 
-            // 11. SCHWEBENDE STAUBPARTIKEL
+            // Staubpartikel
             game.particles.forEach(p => {
-                p.x += p.vx;
-                p.y += p.vy;
+                p.x += p.vx; p.y += p.vy;
                 if (p.y < 0) p.y = SCENE_H;
                 if (p.x < 0) p.x = SCENE_W;
                 if (p.x > SCENE_W) p.x = 0;
                 ctx.fillStyle = `rgba(254, 243, 199, ${p.alpha})`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
             });
 
-            // 12. HINWEIS-HIGHLIGHT (falls aktiv)
+            // Hinweis-Rahmen
             if (game.hintTarget && game.hintTimer > 0) {
                 game.hintTimer--;
                 const spot = HOTSPOTS.find(s => s.id === game.hintTarget);
@@ -1111,23 +1216,21 @@
                 }
             }
 
-            // 13. TOUCH-RIPPLE EFFEKT
+            // Touch-Ripple
             game.clickRipples = game.clickRipples.filter(r => r.alpha > 0.02);
             game.clickRipples.forEach(r => {
                 r.radius += 2.2;
                 r.alpha *= 0.92;
                 ctx.strokeStyle = `rgba(251, 191, 36, ${r.alpha})`;
                 ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-                ctx.stroke();
+                ctx.beginPath(); ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2); ctx.stroke();
             });
 
             ctx.restore();
             requestAnimationFrame(drawScene);
         }
 
-        // --- 7. TOUCH / KLICK EINGABE ---
+        // --- 10. TOUCH-EINGABE & RESET ---
         canvas.addEventListener('pointerdown', (e) => {
             if (!game.started) return;
             const rect = canvas.getBoundingClientRect();
@@ -1140,7 +1243,6 @@
 
             game.clickRipples.push({ x: sx, y: sy, radius: 6, alpha: 0.95 });
 
-            // Trefferprüfung (von vorne nach hinten)
             for (let i = HOTSPOTS.length - 1; i >= 0; i--) {
                 const s = HOTSPOTS[i];
                 if (sx >= s.x && sx <= s.x + s.w && sy >= s.y && sy <= s.y + s.h) {
@@ -1150,7 +1252,6 @@
             }
         });
 
-        // --- 8. STEUERUNG & MODALS ---
         function startGame() {
             playFoundSound();
             game.started = true;
@@ -1161,26 +1262,27 @@
             renderInventory();
         }
 
-        function openModal(id) {
-            document.getElementById(id).classList.add('open');
-        }
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('open');
-        }
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
         function resetGame() {
             game.inventory = [];
             game.selectedItem = null;
             game.keyParts = 0;
             game.keyAssembled = false;
+            game.pieceAngles = [90, 180, 270];
             game.paintingMoved = false;
             game.safeOpened = false;
             game.fireExtinguished = false;
             game.drawerPried = false;
             game.clockInspected = false;
             game.globeOpened = false;
+            game.globeAngle = 0;
+            game.lockTurns = 0;
             game.safeDigits = [0, 0, 0];
             [0, 1, 2].forEach(i => document.getElementById('d' + i).textContent = '0');
+            document.getElementById('globe-angle-text').textContent = '0°';
+            document.getElementById('globe-visual').style.transform = 'rotate(0deg)';
             document.getElementById('key-parts-count').textContent = '0 / 3';
             game.startTime = Date.now();
             closeModal('win-modal');
